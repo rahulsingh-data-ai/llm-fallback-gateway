@@ -1,0 +1,13 @@
+{
+  "uid": "gateway-attempts",
+  "title": "Provider attempts",
+  "schemaVersion": 40,
+  "time": {"from": "now-15m", "to": "now"},
+  "refresh": "5s",
+  "panels": [{
+    "id": 1, "type": "timeseries", "title": "Cumulative attempts by provider and outcome",
+    "datasource": {"type": "prometheus", "uid": "gateway-prom"},
+    "gridPos": {"x": 0, "y": 0, "w": 24, "h": 10},
+    "targets": [{"refId": "A", "expr": "sum by (provider,result) (gateway_attempts_total)", "legendFormat": "{{provider}} / {{result}}"}]
+  }]
+}
